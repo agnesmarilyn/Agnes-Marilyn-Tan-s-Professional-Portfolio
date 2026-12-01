@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Agnes Marilyn Tan | Professional Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #263445;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #0b1d33;
+            color: white;
+        }
+
+        .banner-wrap { position: relative; }
+
+        .banner-img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .banner-name {
+            position: absolute;
+            /*left: 2.5%;*/
+            bottom: 0;
+            margin: 0;
+            padding: 4px 20px;
+            background: rgba(11, 29, 51, 0.85);
+            /*border-top: 2px solid #38bdf8;*/
+            /*border-radius: 8px 8px 0 0;*/
+            font-size: clamp(16px, 2.6vw, 38px);
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            color: #ffffff;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        h2 { color: #176b78; margin-top: 0; }
+
+        .intro { font-size: 17px; color: #596779; }
+
+        .profile-link {
+            display: inline-block;
+            background: #176b78;
+            color: white;
+            text-decoration: none;
+            padding: 11px 22px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .profile-link:hover { background: #10515c; }
+
+        textarea {
+            width: 100%;
+            min-height: 130px;
+            padding: 15px;
+            border: 1px solid #d5dce4;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            resize: vertical;
+        }
+
+        textarea:focus { outline: none; border-color: #176b78; }
+
+        button {
+            background: #176b78;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 12px;
+        }
+
+        button:hover { background: #10515c; }
+
+        .comment {
+            background: #f4f7f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        footer {
+            background: #142b45;
+            color: #cbd7e2;
+            text-align: center;
+            padding: 22px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .card { padding: 22px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="banner-wrap">
+            <img class="banner-img"
+                 src="{{ url_for('static', filename='Singapore Cybersecurity Tech Conference Banner.png') }}"
+                 alt="AI, Cybersecurity, Cloud, DevOps and Fintech">
+            <h1 class="banner-name">Agnes Marilyn Tan's Professional Portfolio</h1>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <section class="card">
+            <h2>Welcome</h2>
+            <p class="intro">
+                Welcome to my professional portfolio.
+                A space where I share my professional
+                journey and and projects.
+                Stay tuned for more updates.
+            </p>
+            <a class="profile-link"
+               href="https://www.linkedin.com/in/agnesmarilyn/"
+               target="_blank"
+               rel="noopener noreferrer">
+               Connect on LinkedIn ↗
+            </a>
+        </section>
+
+        <section class="card">
+            <h2>Questions & Enquiries</h2>
+            <p>
+                Have a question or would like to connect?
+                Feel free to leave your message below.
+            </p>
+            <form method="POST">
+                <textarea
+                    name="comment"
+                    placeholder="Feel free to ask me a question"
+                    required></textarea>
+                <button type="submit">Submit Enquiry</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Messages</h2>
+            {% for comment in comments %}
+                <div class="comment">
+                    {{ comment.content }}
+                </div>
+            {% endfor %}
+        </section>
+
+    </div>
+
+    <footer>
+        © 2026 Agnes Marilyn Tan | Professional Portfolio
+    </footer>
+
+</body>
+</html>
