@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Introduction | Agnes Marilyn Tan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #060d18;
+            background-image:
+                radial-gradient(circle at 18% 15%, rgba(56, 189, 248, 0.22), transparent 42%),
+                radial-gradient(circle at 82% 28%, rgba(20, 184, 166, 0.16), transparent 45%),
+                linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+            color: #cbd5e1;
+            margin: 0;
+            line-height: 1.6;
+        }
+        .banner-wrap { position: relative; }
+        .banner-img { display: block; width: 100%; height: auto; }
+        .banner-name {
+            position: absolute; left: 2.5%; bottom: 0; margin: 0;
+            padding: 8px 20px;
+            background: rgba(11, 29, 51, 0.85);
+            border-radius: 8px 8px 0 0;
+            font-size: clamp(16px, 2.6vw, 38px);
+            color: #ffffff;
+        }
+        .container { max-width: 850px; margin: 35px auto; padding: 0 20px; }
+        .card {
+            background: rgba(11, 23, 41, 0.88);
+            padding: 30px; margin-bottom: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(56, 189, 248, 0.24);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+        }
+        h2 { color: #4cc9f0; margin-top: 0; }
+        p, li { color: #cbd5e1; }
+        .btn {
+            display: inline-block; background: #135e6e; color: #ffffff;
+            text-decoration: none; padding: 11px 22px; border-radius: 6px;
+            margin-top: 10px; margin-right: 8px; font-weight: bold;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+        .btn:hover { background: #19768a; }
+        footer {
+            background: #071324; color: #94a3b8; text-align: center;
+            padding: 22px; font-size: 14px;
+            border-top: 1px solid rgba(56, 189, 248, 0.18);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="banner-wrap">
+        <img class="banner-img"
+             src="{{ url_for('static', filename='Singapore Cybersecurity Tech Conference Banner.png') }}"
+             alt="AI, Cybersecurity, Cloud, DevOps and Fintech">
+        <h1 class="banner-name">Introduction</h1>
+    </div>
+
+    <div class="container">
+
+        <section class="card">
+            <h2>About Me</h2>
+
+            <p>
+                I am a business and technology professional with over 22 years of experience across Japanese and American multinational corporations, specialising in regional business development, sales, marketing, and managing corporate and government accounts across Asia. My experience spans B2B and B2C markets, as well as engagement with C-level executives and senior stakeholders. Throughout my career, I have received several Top Achiever awards and positive stakeholder testimonials.
+            </p>
+
+            <p>
+                My academic background combines business and technology, with an MBA from the University of Nottingham, a BSc in Computer Science from Cardiff University, and a WSQ Advanced Certificate in Training and Assessment (ACTA) awarded by SkillsFuture Singapore.
+            </p>
+
+            <p>
+                Driven by a passion for lifelong learning, I have continued to broaden my technical knowledge through NTUC LearningHub’s Cybersecurity Associate Programme, covering CompTIA A+, Security+, Network+ and Linux, Identity and Access Management (IAM), EC-Council Certified Ethical Hacker (CEH), Certified SOC Analyst (CSA), and a capstone project.
+            </p>
+
+            <p>
+                Building on this foundation, I am also undertaking the Cloud Support &amp; DevOps programme with Generation Singapore, in collaboration with Temasek Polytechnic and Microsoft. The programme covers Microsoft Azure, Linux, Python, DevOps and cloud automation, while I am also gaining exposure to Ansible, Docker, Git, Kubernetes and PowerShell. Alongside my technology studies, I am pursuing a FlexiMasters in Business Finance at Nanyang Technological University.
+            </p>
+
+            <p>
+                I am interested in the convergence of business, finance and technology to create new opportunities, particularly through blockchain innovation in digital banking and cross-border payments, as well as the application of AI, cybersecurity and cloud technologies to administer and manage digital assets, enhance protection and build more secure and resilient business ecosystems.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Let's Connect</h2>
+            <a class="btn"
+               href="https://www.linkedin.com/in/agnesmarilyn/"
+               target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="btn" href="{{ url_for('index') }}">Back to Scratch Page</a>
+        </section>
+
+    </div>
+
+    <footer>
+        © 2026 Agnes Marilyn Tan | Professional Portfolio
+    </footer>
+
+</body>
+</html>

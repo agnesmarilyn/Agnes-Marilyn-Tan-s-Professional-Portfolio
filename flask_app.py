@@ -85,3 +85,8 @@ def login():
 def logout():
     logout_user()
     return redirect(url_for("index"))
+
+
+@app.route("/intro/")
+def intro():
+    return render_template("intro_page.html")
