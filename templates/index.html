@@ -236,7 +236,7 @@
             {% for comment in comments %}
                 <div class="comment">
                     <div class="comment-author">
-                        {{ comment.commenter.username if comment.commenter else "Guest" }}
+                        {{ comment.commenter.username|capitalize if comment.commenter else "Guest" }}
                     </div>
                     <div class="comment-text">{{ comment.content }}</div>
                 </div>
