@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -153,8 +154,37 @@
             margin-bottom: 4px;
         }
 
-        .login-note a {
-            color: #4cc9f0;
+        .comment-text {
+            white-space: pre-line;
+            margin: 0;
+        }
+
+        .login-note {
+            color: #cbd5e1;
+        }
+
+        .login-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 8px;
+            padding: 11px 22px;
+            border-radius: 6px;
+            background: #135e6e;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .login-button:hover {
+            background: #19768a;
+        }
+
+        .login-button svg {
+            width: 21px;
+            height: 21px;
         }
 
         footer {
@@ -169,7 +199,6 @@
         @media (max-width: 600px) {
             .card { padding: 22px; }
         }
-            .comment-text { white-space: pre-line; }
     </style>
 </head>
 
@@ -193,49 +222,80 @@
                 A space where I share my professional
                 journey and projects Stay tuned for more updates.
             </p>
+
             <a class="profile-link"
                href="https://www.linkedin.com/in/agnesmarilyn/"
                target="_blank"
                rel="noopener noreferrer">
                Connect on LinkedIn ↗
             </a>
-            <a class="profile-link" href="{{ url_for('intro') }}">Introduction</a>
+
+            <a class="profile-link" href="{{ url_for('intro') }}">
+                Introduction
+            </a>
+
             {% if current_user.is_authenticated %}
-                <a class="profile-link" href="{{ url_for('logout') }}">Log out</a>
-            {% else %}
-                <a class="profile-link" href="{{ url_for('login') }}">Log in</a>
+                <a class="profile-link" href="{{ url_for('logout') }}">
+                    Log out
+                </a>
             {% endif %}
         </section>
 
         <section class="card">
             <h2>Questions & Enquiries</h2>
+
             {% if current_user.is_authenticated %}
                 <p>
                     Have a question or would like to connect?
                     Feel free to leave your message below.
                 </p>
+
                 <form method="POST">
                     <textarea
                         name="comment"
                         placeholder="Feel free to ask me a question"
                         required></textarea>
+
                     <button type="submit">Submit Enquiry</button>
                 </form>
+
             {% else %}
                 <p class="login-note">
-                    Please <a href="{{ url_for('login') }}">log in</a> to leave a message.
+                    Please log in to leave a message.
                 </p>
+
+                <a class="login-button"
+                   href="{{ url_for('login') }}"
+                   aria-label="Login to leave a message"
+                   title="Login">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M10 17l5-5-5-5"/>
+                        <path d="M15 12H3"/>
+                        <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>
+                    </svg>
+
+                    <span>Login</span>
+                </a>
             {% endif %}
         </section>
 
         <section class="card">
             <h2>Messages</h2>
+
             {% for comment in comments %}
                 <div class="comment">
                     <div class="comment-author">
                         {{ comment.commenter.username|capitalize if comment.commenter else "Guest" }}
                     </div>
-                    <div class="comment-text">{{ comment.content }}</div>
+
+                    <p class="comment-text">{{ comment.content }}</p>
                 </div>
             {% endfor %}
         </section>
