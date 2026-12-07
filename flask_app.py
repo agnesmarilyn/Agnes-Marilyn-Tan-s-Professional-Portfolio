@@ -9,7 +9,7 @@ from werkzeug.security import check_password_hash
 
 app = Flask(__name__)
 app.config["DEBUG"] = False
-app.secret_key = "change-this-to-something-random"
+app.secret_key = os.environ.get("SECRET_KEY")
 
 basedir = os.path.abspath(os.path.dirname(__file__))
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + os.path.join(basedir, "comments.db")
