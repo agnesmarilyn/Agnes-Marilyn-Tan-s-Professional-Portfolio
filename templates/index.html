@@ -146,6 +146,10 @@
             margin-bottom: 12px;
         }
 
+        .comment-text {
+            white-space: pre-line;
+        }
+
         .comment-author {
             color: #4cc9f0;
             font-weight: bold;
@@ -234,7 +238,7 @@
                     <div class="comment-author">
                         {{ comment.commenter.username if comment.commenter else "Guest" }}
                     </div>
-                    {{ comment.content }}
+                    <div class="comment-text">{{ comment.content }}</div>
                 </div>
             {% endfor %}
         </section>
