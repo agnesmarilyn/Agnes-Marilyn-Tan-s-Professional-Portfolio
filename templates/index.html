@@ -87,6 +87,7 @@
             padding: 11px 22px;
             border-radius: 6px;
             margin-top: 10px;
+            margin-right: 8px;
             font-weight: bold;
             border: 1px solid rgba(56, 189, 248, 0.25);
             transition: background 0.3s ease;
@@ -145,6 +146,17 @@
             margin-bottom: 12px;
         }
 
+        .comment-author {
+            color: #4cc9f0;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .login-note a {
+            color: #4cc9f0;
+        }
+
         footer {
             background: #071324;
             color: #94a3b8;
@@ -186,27 +198,41 @@
                rel="noopener noreferrer">
                Connect on LinkedIn ↗
             </a>
+            {% if current_user.is_authenticated %}
+                <a class="profile-link" href="{{ url_for('logout') }}">Log out ({{ current_user.username }})</a>
+            {% else %}
+                <a class="profile-link" href="{{ url_for('login') }}">Log in</a>
+            {% endif %}
         </section>
 
         <section class="card">
             <h2>Questions & Enquiries</h2>
-            <p>
-                Have a question or would like to connect?
-                Feel free to leave your message below.
-            </p>
-            <form method="POST">
-                <textarea
-                    name="comment"
-                    placeholder="Feel free to ask me a question"
-                    required></textarea>
-                <button type="submit">Submit Enquiry</button>
-            </form>
+            {% if current_user.is_authenticated %}
+                <p>
+                    Have a question or would like to connect?
+                    Feel free to leave your message below.
+                </p>
+                <form method="POST">
+                    <textarea
+                        name="comment"
+                        placeholder="Feel free to ask me a question"
+                        required></textarea>
+                    <button type="submit">Submit Enquiry</button>
+                </form>
+            {% else %}
+                <p class="login-note">
+                    Please <a href="{{ url_for('login') }}">log in</a> to leave a message.
+                </p>
+            {% endif %}
         </section>
 
         <section class="card">
             <h2>Messages</h2>
             {% for comment in comments %}
                 <div class="comment">
+                    <div class="comment-author">
+                        {{ comment.commenter.username if comment.commenter else "Guest" }}
+                    </div>
                     {{ comment.content }}
                 </div>
             {% endfor %}
